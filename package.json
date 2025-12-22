@@ -1,5 +1,6 @@
 {
   "name": "visualsearch",
+  "publisher": "asher-lantz",
   "displayName": "VisualSearch",
   "description": "A enhanced file search tool that visualizes the file directory tree and highlights files with matching terms. Useful for large repos.",
   "version": "0.0.1",
@@ -8,6 +9,9 @@
   },
   "categories": [
     "Other"
+  ],
+  "enabledApiProposals": [
+    "findTextInFiles"
   ],
   "activationEvents": [],
   "main": "./dist/extension.js",
@@ -26,15 +30,49 @@
         {
           "type": "webview",
           "id": "visualsearch.sidebarView",
-          "name": "Visual Search",
-          "icon": "$(search)"
+          "name": "Search"
+        },
+        {
+          "type": "tree",
+          "id": "visualsearch.fileTree",
+          "name": "File Explorer"
         }
       ]
     },
     "commands": [
       {
-        "command": "visualsearch.helloWorld",
-        "title": "Hello World"
+        "command": "visualsearch.search",
+        "title": "Visual Search: Search in Files",
+        "icon": "$(search)"
+      },
+      {
+        "command": "visualsearch.clearSearch",
+        "title": "Visual Search: Clear Highlights"
+      },
+      {
+        "command": "visualsearch.refresh",
+        "title": "Visual Search: Refresh File Tree",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "visualsearch.refresh",
+          "when": "view == visualsearch.fileTree",
+          "group": "navigation"
+        }
+      ]
+    },
+    "colors": [
+      {
+        "id": "visualsearch.matchHighlight",
+        "description": "Color for files with search matches",
+        "defaults": {
+          "dark": "#FFD700",
+          "light": "#FF8C00",
+          "highContrast": "#FFFF00"
+        }
       }
     ]
   },
